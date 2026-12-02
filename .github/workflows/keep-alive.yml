@@ -2,7 +2,7 @@ name: Keep Render Alive
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "4,14,24,34,44,54 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -10,8 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - run: python scripts/keep_alive.py
+      - name: Ping Render Healthcheck
+        run: |
+          curl -fsS --retry 3 --retry-delay 10 --retry-all-errors --max-time 60 \
+            https://juntora-api-supabase-v1-0-0.onrender.com/api/v1/_health
